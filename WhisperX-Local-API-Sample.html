@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101216">
+<title>WhisperX · Local API Sample</title>
+<style>
+:root{color-scheme:dark;--bg:#101216;--panel:#181c22;--panel2:#20252c;--line:#303741;--text:#eef1f4;--muted:#929ba7;--lime:#c7ef73;--lime2:#a9d85a;--red:#ff9999;--amber:#f4c879;--mono:Consolas,"Courier New",monospace;--sans:Inter,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}html{min-width:320px;background:var(--bg)}body{margin:0;background:radial-gradient(ellipse at 80% -15%,#303c2840,transparent 38%),var(--bg);color:var(--text);font:14px var(--sans);min-height:100vh}.shell{max-width:1320px;margin:auto;padding:0 28px 36px}.top{height:72px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px}.logo{width:37px;height:37px;border-radius:11px;background:var(--lime);color:#172012;display:grid;place-items:center;font-weight:900;font-size:20px}.brand b{display:block;font-size:15px;letter-spacing:-.3px}.brand small{display:block;font:9px var(--mono);letter-spacing:1.6px;color:var(--muted);margin-top:3px}.pill{border:1px solid #3a4932;border-radius:99px;padding:7px 11px;color:#cbe8a0;font:10px var(--mono);letter-spacing:.8px;display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:#707985}.dot.ok{background:var(--lime);box-shadow:0 0 10px #c7ef7380}.hero{padding:32px 0 25px;display:flex;justify-content:space-between;gap:24px;align-items:flex-end}.eyebrow,.kicker{font:10px var(--mono);letter-spacing:1.2px;color:#9eaf89}.hero h1{font-size:clamp(27px,4vw,42px);line-height:1.08;letter-spacing:-1.5px;margin:10px 0}.hero h1 em{font-style:normal;color:var(--lime)}.hero p{color:var(--muted);font-size:13px;line-height:1.65;margin:0;max-width:650px}.health{width:285px;flex-shrink:0;border:1px solid var(--line);background:#191e24;border-radius:12px;padding:13px 15px}.health-head{display:flex;align-items:center;gap:8px;font:10px var(--mono);color:#c2c9d1;letter-spacing:.5px}.health small{display:block;color:var(--muted);font-size:10px;margin-top:9px;line-height:1.5}.grid{display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px;align-items:start}.card{border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#1a1f26,#171b21);padding:19px;box-shadow:0 15px 40px #0002}.card h2{font-size:17px;letter-spacing:-.4px;margin:5px 0 17px}.field{margin:13px 0}.field label,.field-label{display:block;color:#9da6b2;font:10px var(--mono);letter-spacing:.8px;margin:0 0 7px}.input,select,textarea{width:100%;background:#11151a;color:var(--text);border:1px solid #3a424d;border-radius:7px;min-height:38px;padding:8px 10px;font:12px var(--sans);outline:none}.input:focus,select:focus,textarea:focus{border-color:#91b35c}.row{display:flex;gap:9px}.row>*{min-width:0;flex:1}.check{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff0b}.check span{font-size:12px}.check small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.check input{accent-color:var(--lime);width:16px;height:16px}.token{margin-top:10px;padding:11px;border:1px solid #51503a;border-radius:8px;background:#c7ef7309}.token p{color:var(--muted);font-size:10px;line-height:1.5;margin:7px 0 0}.token[hidden]{display:none}.note{border:1px solid #384431;background:#222a1d;border-radius:8px;color:#b9cd9e;font-size:10px;line-height:1.5;padding:10px;margin-top:15px}.main{display:grid;gap:16px}.upload{border:1px dashed #58634d;background:#151a19;border-radius:10px;min-height:172px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:19px;cursor:pointer;transition:.15s}.upload.over{border-color:var(--lime);background:#c7ef7310}.upload strong{font-size:15px}.upload p{font-size:11px;color:var(--muted);margin:7px 0}.upload .formats{font:9px var(--mono);color:#87927e;margin-top:6px}.file-row{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px;border:1px solid #394532;border-radius:8px;background:#1d251a}.file-row[hidden]{display:none}.file-row b{font-size:11px;overflow-wrap:anywhere}.file-row small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.file-row .grow{flex:1}.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px}.button{border:1px solid #414a55;background:#252b33;color:#e7ebef;border-radius:7px;padding:10px 13px;font:600 11px var(--sans);cursor:pointer}.button:hover:not(:disabled){border-color:#8ba95b}.button:disabled{opacity:.4;cursor:not-allowed}.primary{background:var(--lime);border-color:var(--lime);color:#172012}.primary:hover:not(:disabled){background:#d7ff8c}.danger{border-color:#754444;color:#ffb2b2;background:#2b1c20}.muted{color:var(--muted);font-size:10px}.progress-card[hidden],.results[hidden]{display:none}.progress-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.progress-head h2{margin:4px 0 0}.progress-percent{color:var(--lime);font:19px var(--mono)}.track{height:6px;background:#313842;border-radius:99px;overflow:hidden;margin:15px 0 9px}.bar{width:0;height:100%;background:linear-gradient(90deg,#8eb44c,var(--lime));transition:width .25s}.progress-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10px;color:var(--muted)}.status{font:10px var(--mono);letter-spacing:.5px;color:#bccb9f}.message{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}.error{color:#ffb1b1;background:#351f22;border:1px solid #694044;padding:10px;border-radius:7px;margin-top:10px;font-size:11px;white-space:pre-wrap}.error[hidden]{display:none}.result-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.meta{color:var(--muted);font-size:10px;margin-top:6px}.warn{background:#30291d;border:1px solid #554a30;color:#e9d09c;border-radius:7px;padding:9px 11px;font-size:10px;line-height:1.5;margin-top:8px}.player{width:100%;margin:14px 0 0;accent-color:var(--lime)}video.player{max-height:360px;background:#08090b;border-radius:8px}.now{border:1px solid #343d32;background:#20281e;border-radius:8px;padding:11px;margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}.now small{display:block;font:9px var(--mono);letter-spacing:1px;color:#a5b48f;margin-bottom:5px}.now strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-size:13px;line-height:1.45}.now time{font:11px var(--mono);color:var(--lime);white-space:nowrap}.exports{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px;padding:12px 0;border-top:1px solid #ffffff12;border-bottom:1px solid #ffffff12}.exports a{color:var(--lime);text-decoration:none;border:1px solid #48573a;background:#222c1e;padding:6px 9px;border-radius:5px;font:10px var(--mono)}.exports a:hover{background:#303c26}.transcript{max-height:570px;overflow:auto;margin-top:7px}.segment{display:grid;grid-template-columns:83px minmax(0,1fr);gap:11px;padding:12px 4px;border-bottom:1px solid #ffffff0c;border-left:2px solid transparent}.segment.active{background:#c7ef730c;border-left-color:var(--lime);padding-left:9px}.segtime{border:0;background:none;color:#afc095;font:10px var(--mono);text-align:left;align-self:start;padding:3px 0;cursor:pointer}.segbody{min-width:0}.speaker{display:inline-block;color:#cbeaa0;background:#2b3824;padding:3px 6px;border-radius:4px;font:9px var(--mono);margin-bottom:6px}.words{font-size:13px;line-height:2;overflow-wrap:anywhere}.word{border:0;border-bottom:1px dotted #576848;background:transparent;color:#e2e7ed;padding:0 2px;margin:0 2px 0 0;cursor:pointer;font:inherit;border-radius:3px}.word:hover{background:#c7ef7318}.word.active{background:var(--lime);color:#182012;border-color:transparent;font-weight:700}.plain{color:#e2e7ed;font-size:13px;line-height:1.7}.foot{display:flex;justify-content:space-between;gap:10px;margin:22px 0;color:#68727d;font:9px var(--mono);letter-spacing:.7px}.link{color:#a9c67e}.banner{display:none;padding:11px 13px;border:1px solid #69562e;background:#302719;color:#ecd39e;border-radius:8px;font-size:11px;line-height:1.55;margin-bottom:14px}.banner.show{display:block}.banner code{color:#fff0c5}.api-url-row{display:flex;gap:7px}.api-url-row input{font-family:var(--mono);font-size:11px}.api-url-row button{flex:0 0 auto}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.health{width:260px}.hero{align-items:flex-start}}@media(max-width:620px){.shell{padding:0 13px 25px}.top{height:62px}.hero{display:block;padding:24px 0 18px}.health{width:100%;margin-top:16px}.card{padding:15px}.actions{align-items:stretch;flex-direction:column}.actions .button{width:100%}.result-head{display:block}.result-head .button{margin-top:10px}.segment{grid-template-columns:66px minmax(0,1fr);gap:8px}.foot{font-size:8px}}
+.source-preview{margin-top:12px;padding:12px;border:1px solid #3b4934;border-radius:9px;background:#131916}.source-preview[hidden]{display:none}.source-preview-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}.source-preview-head span{font:9px var(--mono);letter-spacing:1px;color:#a8c27f}.source-preview-player{display:block;width:100%;max-width:100%;height:40px}.source-preview-player.video{height:auto;max-height:220px;background:#080a0c}.source-preview-seek{display:flex;align-items:center;gap:10px;margin-top:8px}.source-preview-seek input{flex:1;min-width:0;accent-color:var(--lime)}.source-preview-seek time{font:10px var(--mono);color:var(--lime);white-space:nowrap}.source-preview .warn{color:#f3bd8e;font-size:10px}.check{margin-top:8px}.preview-icon-button{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border:1px solid #526440;background:#26321f;color:var(--lime);border-radius:11px;padding:0;cursor:pointer;transition:background .16s,border-color .16s,transform .16s,opacity .16s}.preview-icon-button:hover:not(:disabled){background:#34452a;border-color:var(--lime);transform:translateY(-1px)}.preview-icon-button:active:not(:disabled){transform:scale(.96)}.preview-icon-button:disabled{opacity:.45;cursor:wait;transform:none}.preview-icon-button svg{width:18px;height:18px;display:block;fill:currentColor;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.preview-icon-button svg.is-loading{fill:none;stroke-width:2;stroke-dasharray:34 18;animation:preview-icon-spin .8s linear infinite}@keyframes preview-icon-spin{to{transform:rotate(360deg)}}</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand"><div class="logo">W</div><div><b>WhisperX API Sample</b><small>SINGLE-FILE CLIENT · LOCAL REST API</small></div></div>
+    <div class="pill"><span class="dot" id="healthDot"></span><span id="healthText">CONNECTING</span></div>
+  </header>
+  <section class="hero">
+    <div><div class="eyebrow">LOCAL SPEECH PROCESSING</div><h1>Connect your tools to <em>WhisperX.</em></h1><p>A self-contained HTML example for uploading media, configuring WhisperX, tracking jobs, aborting work, previewing synchronized words and downloading transcript/lyrics exports.</p></div>
+    <div class="health"><div class="health-head"><span class="dot" id="engineDot"></span><span>LOCAL ENGINE STATUS</span></div><small id="healthDetails">Checking API and runtime…</small></div>
+  </section>
+
+  <div class="banner" id="fileBanner"><b>Browser restriction:</b> this HTML was opened as <code>file://</code>. Browsers usually block requests from local files to the API because of CORS. Copy this one HTML file into your WhisperX project's <code>static</code> folder, then open <code>http://127.0.0.1:8765/static/WhisperX-Local-API-Sample.html</code>. No backend code change is required.</div>
+  <div class="banner" id="corsBanner"></div>
+
+  <div class="grid">
+    <aside class="card">
+      <div class="kicker">01 / API CONNECTION</div><h2>Server &amp; options</h2>
+      <div class="field"><label for="apiBase">API BASE URL</label><div class="api-url-row"><input class="input" id="apiBase" value="http://127.0.0.1:8765" spellcheck="false"><button class="button" id="connectBtn" type="button">Connect</button></div></div>
+      <div class="field"><label for="apiMode">API VERSION</label><select id="apiMode"><option value="v2" selected>v2 · Async WhisperX (progress + abort)</option><option value="v1">v1 · OpenAI-compatible (synchronous)</option></select></div>
+      <div class="field"><label for="task">TASK MODE</label><select id="task"><option value="transcribe" selected>Transcribe · original language</option><option value="translate">Translate · English output</option></select><small class="muted" id="taskHint">Original-language transcript with optional word alignment.</small></div>
+      <div class="check"><div><span>Auto fallback to Small</span><small>Larger models retry with Small; if needed, Small retries on CPU with INT8</small></div><input type="checkbox" id="autoFallback" checked></div>
+      <div class="field"><label for="model">WHISPER MODEL</label><select id="model"><option value="small">Small · balanced</option><option value="tiny">Tiny · fastest</option><option value="base">Base · light</option><option value="medium">Medium · detailed</option><option value="large-v2">Large v2</option><option value="large-v3">Large v3</option><option value="turbo">Turbo</option></select></div>
+      <div class="row"><div class="field"><label for="device">DEVICE</label><select id="device"><option value="auto">Auto</option><option value="cpu">CPU</option><option value="cuda">CUDA</option></select></div><div class="field"><label for="compute">PRECISION</label><select id="compute"><option value="auto">Auto</option><option value="int8">INT8</option><option value="float16">FP16</option><option value="float32">FP32</option></select></div></div>
+      <div class="field"><label for="language">SPOKEN LANGUAGE (INPUT)</label><select id="language"><option value="auto">Auto detect</option><option value="id">Indonesian</option><option value="en">English</option><option value="ja">Japanese</option><option value="zh">Chinese</option><option value="ko">Korean</option><option value="ms">Malay</option><option value="th">Thai</option><option value="vi">Vietnamese</option><option value="ar">Arabic</option><option value="de">German</option><option value="es">Spanish</option><option value="fr">French</option><option value="pt">Portuguese</option><option value="ru">Russian</option><option value="it">Italian</option><option value="hi">Hindi</option></select></div>
+      <div class="field"><label for="batch">BATCH SIZE · <span id="batchValue">4</span></label><input id="batch" type="range" min="1" max="16" value="4" style="width:100%;accent-color:var(--lime)"></div>
+      <div class="check"><div><span>Word-level alignment</span><small>Align words to precise timestamps</small></div><input type="checkbox" id="align" checked></div>
+      <div class="check"><div><span>Speaker diarization</span><small>Identify speaker labels</small></div><input type="checkbox" id="diarize"></div>
+      <div class="token" id="tokenBox" hidden><div class="field"><label for="hfToken">HUGGING FACE READ TOKEN</label><input class="input" type="password" id="hfToken" placeholder="hf_…" autocomplete="off"></div><div class="row"><div class="field"><label for="minSpeakers">MIN SPEAKERS</label><input class="input" id="minSpeakers" type="number" min="0" max="30" value="0"></div><div class="field"><label for="maxSpeakers">MAX SPEAKERS</label><input class="input" id="maxSpeakers" type="number" min="0" max="30" value="0"></div></div><p>Token is sent only with this request; this page does not save it.</p></div>
+      <div class="field"><button class="button" id="modelDownload" type="button" style="width:100%">↓ Download selected model</button></div>
+      <div class="note">v1 is synchronous and OpenAI-compatible; it does not provide job progress or server-side abort. v2 is asynchronous and supports progress, abort, playback and exports. The legacy <code>/api</code> routes remain available.</div>
+    </aside>
+
+    <main class="main">
+      <section class="card">
+        <div class="kicker">02 / SOURCE MEDIA</div><h2>Choose an audio or video file</h2>
+        <div class="upload" id="dropzone" tabindex="0"><div style="font-size:26px;color:var(--lime);margin-bottom:7px">⇧</div><strong>Drop media here</strong><p>or click to browse your computer</p><div class="formats">WAV · MP3 · M4A · FLAC · OGG · OPUS · MP4 · MKV · MOV · WEBM · AVI</div><input type="file" id="file" accept="audio/*,video/*,.wav,.mp3,.m4a,.aac,.flac,.ogg,.opus,.wma,.mp4,.mkv,.mov,.webm,.avi,.mpeg,.mpg" hidden></div>
+        <div class="file-row" id="fileRow" hidden><div style="font-size:20px;color:var(--lime)">♫</div><div class="grow"><b id="fileName"></b><small id="fileSize"></small></div><button class="button" id="removeFile" type="button">Remove</button></div>
+        <section id="sourcePreview" class="source-preview" hidden><div class="source-preview-head"><span>PREVIEW BEFORE PROCESSING</span><button class="preview-icon-button" id="sourcePreviewToggle" type="button" disabled aria-label="Play preview" title="Play preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg></button></div><div id="sourcePreviewMedia"></div><div class="source-preview-seek"><input type="range" id="sourcePreviewSeek" min="0" max="1000" value="0" disabled><time id="sourcePreviewTime">00:00 / 00:00</time></div><p id="sourcePreviewError" class="warn" hidden></p></section>
+        <div class="actions"><span class="muted" id="selectionHint">Select a media file to begin.</span><button class="button primary" id="startBtn" type="button" disabled><span id="startLabel">Start transcription →</span></button></div>
+      </section>
+
+      <section class="card progress-card" id="progressCard" hidden>
+        <div class="progress-head"><div><div class="kicker">03 / JOB PROGRESS</div><h2 id="progressTitle">Processing…</h2></div><div style="display:flex;align-items:center;gap:12px"><span class="progress-percent" id="progressPercent">0%</span><button class="button danger" id="abortBtn" type="button" hidden>■ Abort</button></div></div>
+        <div class="track"><div class="bar" id="progressBar"></div></div>
+        <div class="progress-bottom"><span class="message" id="progressMessage">Waiting for worker…</span><span class="status" id="progressStatus">QUEUED</span></div>
+        <div class="error" id="jobError" hidden></div>
+      </section>
+
+      <section class="card results" id="results" hidden>
+        <div class="result-head"><div><div class="kicker">04 / PROCESSING RESULT</div><h2 style="margin:5px 0 0">Transcript / translation preview</h2><div class="meta" id="resultMeta"></div></div><button class="button" id="copyBtn" type="button">Copy transcript</button></div>
+        <div id="warnings"></div>
+        <audio class="player" id="audioPlayer" controls preload="metadata" hidden></audio>
+        <video class="player" id="videoPlayer" controls playsinline preload="metadata" hidden></video>
+        <div class="now"><div style="min-width:0;flex:1"><small>NOW PLAYING</small><strong id="nowText">Press play to follow the transcript</strong></div><time id="playTime">00:00.00</time></div>
+        <div class="exports" id="exports"></div>
+        <div class="muted" style="margin:2px 0 4px">Click a timestamp or aligned word to seek playback. ELRC and TTML include word-level timing when alignment is available.</div>
+        <div class="transcript" id="transcript"></div>
+      </section>
+    </main>
+  </div>
+  <footer class="foot"><span>WHISPERX LOCAL API · SAMPLE CLIENT</span><span>API DOCS: <span class="link" id="docsText">/docs</span></span></footer>
+</div>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const terminal = new Set(['completed','failed','cancelled']);
+  let selectedFile = null, activeJob = null, activeJobKind = 'model', pollTimer = null, isPolling = false;
+  let player = null, timeline = [], activeSegment = null, activeWord = null, transcriptText = '';
+  let sourcePreviewPlayer = null, sourcePreviewUrl = null;
+
+  const initialBase = location.protocol === 'http:' || location.protocol === 'https:' ? location.origin : 'http://127.0.0.1:8765';
+  $('apiBase').value = initialBase;
+  if (location.protocol === 'file:') $('fileBanner').classList.add('show');
+  $('docsText').textContent = `${initialBase}/docs`;
+
+  function apiBase(){ return $('apiBase').value.trim().replace(/\/+$/,'') || 'http://127.0.0.1:8765'; }
+  function apiUrl(path){ return new URL(path.replace(/^\//,''), apiBase() + '/').toString(); }
+  function setHealth(ok, message){ $('healthDot').className = 'dot' + (ok ? ' ok' : ''); $('engineDot').className = 'dot' + (ok ? ' ok' : ''); $('healthText').textContent = ok ? 'API ONLINE' : 'API OFFLINE'; $('healthDetails').textContent = message; }
+  async function request(path, options={}){
+    let response;
+    try { response = await fetch(apiUrl(path), options); }
+    catch(err){
+      const hint = location.protocol === 'file:' ? ' Open this page from the WhisperX Studio origin (copy it into static\\ and visit /static/WhisperX-Local-API-Sample.html). ' : ' Check that Start_WebUI.bat is running and the API URL is correct. ';
+      throw new Error(`Cannot reach the local API.${hint}Details: ${err.message}`);
+    }
+    const type = response.headers.get('content-type') || '';
+    const payload = type.includes('application/json') ? await response.json() : await response.text();
+    if (!response.ok) {
+      if (typeof payload === 'string' && looksLikeHtml(payload, type)) throw new Error(`HTTP ${response.status} from ${apiBase()} — the server answered with a web page, not the WhisperX API. Wrong port or wrong server? Set API BASE URL to the WhisperX API (default http://127.0.0.1:8765) and press Connect.`);
+      const detail = payload && payload.detail;
+      throw new Error((detail ? (typeof detail === 'string' ? detail : JSON.stringify(detail)) : '') || (typeof payload === 'string' && payload.trim() ? payload.trim().slice(0,300) : `HTTP ${response.status}`));
+    }
+    return payload;
+  }
+  function looksLikeHtml(text, type=''){ return /text\/html/i.test(type) || /^\s*(<!doctype\s+html|<html|<head|<body|<\?xml)/i.test(String(text)); }
+  async function probeBase(base){
+    try{
+      const r = await fetch(new URL('api/health', base.replace(/\/+$/,'') + '/').toString(), {cache:'no-store'});
+      if (!r.ok || !(r.headers.get('content-type')||'').includes('application/json')) return false;
+      const j = await r.json();
+      return !!j && typeof j === 'object' && 'status' in j;
+    }catch(_){ return false; }
+  }
+  async function autoPickBase(){
+    const fallback = 'http://127.0.0.1:8765';
+    const candidates = [...new Set([$('apiBase').value.trim().replace(/\/+$/,''), fallback, 'http://localhost:8765'].filter(Boolean))];
+    for (const base of candidates){ if (await probeBase(base)) { $('apiBase').value = base; return base; } }
+    return null;
+  }
+  async function connect(){
+    $('docsText').textContent = `${apiBase()}/docs`;
+    try{
+      const [health, models] = await Promise.all([request('/api/health'),request('/api/models')]);
+      if (!health || typeof health !== 'object' || typeof models !== 'object') throw new Error(`${apiBase()} did not return API JSON (got a web page instead). This is not the WhisperX API — check the port in API BASE URL (default http://127.0.0.1:8765).`);
+      const ready = health.status === 'ok';
+      setHealth(ready, `Python ${health.python || '—'} · PyTorch ${health.torch_version || (health.torch_installed ? 'installed' : 'missing')} · WhisperX ${health.whisperx_version || (health.whisperx_installed ? 'installed' : 'missing')} · CUDA ${health.cuda_available ? 'available' : 'not available'}`);
+      if (Array.isArray(models.models) && models.models.length){
+        const previous = $('model').value;
+        $('model').replaceChildren(...models.models.map(name => { const o=document.createElement('option');o.value=name;o.textContent=name;return o; }));
+        $('model').value = models.models.includes(previous) ? previous : (models.models.includes('small') ? 'small' : models.models[0]);
+      }
+      return true;
+    }catch(err){ setHealth(false, err.message); return false; }
+  }
+  function bytes(n){if(!n)return '0 B';const u=['B','KB','MB','GB'];const i=Math.min(Math.floor(Math.log(n)/Math.log(1024)),3);return `${(n/1024**i).toFixed(i?1:0)} ${u[i]}`;}
+  function setSourcePreviewButton(state){const b=$('sourcePreviewToggle'),icons={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.5h3.5v13H7.5zM13 5.5h3.5v13H13z"/></svg>',loading:'<svg class="is-loading" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/></svg>'},labels={play:'Play preview',pause:'Pause preview',loading:'Loading preview',unavailable:'Preview unavailable'};b.innerHTML=icons[state]||icons.play;b.setAttribute('aria-label',labels[state]||labels.play);b.title=labels[state]||labels.play;}
+  function clearSourcePreview(){if(sourcePreviewPlayer){sourcePreviewPlayer.pause();sourcePreviewPlayer.removeAttribute('src');sourcePreviewPlayer.load();}sourcePreviewPlayer=null;if(sourcePreviewUrl)URL.revokeObjectURL(sourcePreviewUrl);sourcePreviewUrl=null;$('sourcePreviewMedia').replaceChildren();$('sourcePreview').hidden=true;$('sourcePreviewToggle').disabled=true;setSourcePreviewButton('play');$('sourcePreviewSeek').value='0';$('sourcePreviewSeek').disabled=true;$('sourcePreviewTime').textContent='00:00 / 00:00';$('sourcePreviewError').hidden=true;}
+  function sourcePreviewClock(value){const s=Math.max(0,Number(value)||0);return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;}
+  function updateSourcePreview(){if(!sourcePreviewPlayer)return;const d=Number.isFinite(sourcePreviewPlayer.duration)?sourcePreviewPlayer.duration:0,t=sourcePreviewPlayer.currentTime||0;$('sourcePreviewTime').textContent=`${sourcePreviewClock(t)} / ${sourcePreviewClock(d)}`;$('sourcePreviewSeek').value=d?String(Math.round(t/d*1000)):'0';setSourcePreviewButton(sourcePreviewPlayer.paused||sourcePreviewPlayer.ended?'play':'pause');}
+  function selectFile(file){if(!file)return;clearSourcePreview();selectedFile=file;$('fileName').textContent=file.name;$('fileSize').textContent=bytes(file.size);$('fileRow').hidden=false;$('selectionHint').textContent='Preview the media, then start processing';$('startBtn').disabled=false;sourcePreviewUrl=URL.createObjectURL(file);const ext=file.name.split('.').pop().toLowerCase(),isVideo=(file.type||'').startsWith('video/')||['mp4','mkv','mov','webm','avi','mpeg','mpg'].includes(ext);const p=document.createElement(isVideo?'video':'audio');p.className='source-preview-player'+(isVideo?' video':'');p.preload='metadata';p.playsInline=true;p.src=sourcePreviewUrl;p.addEventListener('loadedmetadata',()=>{$('sourcePreviewToggle').disabled=false;$('sourcePreviewSeek').disabled=!(p.duration>0);updateSourcePreview();});['timeupdate','durationchange','play','pause','ended'].forEach(ev=>p.addEventListener(ev,updateSourcePreview));p.addEventListener('error',()=>{$('sourcePreviewError').hidden=false;$('sourcePreviewError').textContent='Browser preview is unavailable for this codec. The file can still be sent to WhisperX.';$('sourcePreviewToggle').disabled=true;setSourcePreviewButton('unavailable');});$('sourcePreviewMedia').appendChild(p);sourcePreviewPlayer=p;$('sourcePreview').hidden=false;$('sourcePreviewToggle').disabled=true;setSourcePreviewButton('loading');}
+  function clearFile(){clearSourcePreview();selectedFile=null;$('file').value='';$('fileRow').hidden=true;$('selectionHint').textContent='Select a media file to begin.';$('startBtn').disabled=true;}
+  $('dropzone').addEventListener('click',()=> $('file').click());
+  $('dropzone').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click();}});
+  $('file').addEventListener('change',e=>selectFile(e.target.files[0]));
+  $('removeFile').addEventListener('click',clearFile);
+  $('sourcePreviewToggle').addEventListener('click',async()=>{if(!sourcePreviewPlayer)return;if(sourcePreviewPlayer.paused||sourcePreviewPlayer.ended){try{await sourcePreviewPlayer.play();}catch(err){$('sourcePreviewError').hidden=false;$('sourcePreviewError').textContent=`Preview could not start: ${err.message}`;}}else sourcePreviewPlayer.pause();updateSourcePreview();});
+  $('sourcePreviewSeek').addEventListener('input',()=>{if(sourcePreviewPlayer&&Number.isFinite(sourcePreviewPlayer.duration)){sourcePreviewPlayer.currentTime=Number($('sourcePreviewSeek').value)/1000*sourcePreviewPlayer.duration;updateSourcePreview();}});
+  $('batch').addEventListener('input',()=> $('batchValue').textContent=$('batch').value);
+  $('diarize').addEventListener('change',()=> $('tokenBox').hidden=!$('diarize').checked);
+  function updateTaskMode(){const translate=$('task').value==='translate';$('align').disabled=translate;$('taskHint').textContent=translate?'Translate speech into English. Word alignment is unavailable; playback and exports use segment timestamps.':'Transcribe speech in its original language. Word-level alignment is available when supported.';$('startLabel').textContent=translate?'Start translation →':'Start transcription →';}
+  $('task').addEventListener('change',updateTaskMode);updateTaskMode();
+  $('apiMode').addEventListener('change',()=>{const v1=$('apiMode').value==='v1';if(v1)$('abortBtn').hidden=true;$('selectionHint').textContent=selectedFile?(v1?'Ready · synchronous v1 request (no progress/abort)':'Ready · asynchronous v2 job'):'Select a media file to begin.';});
+  ['dragenter','dragover'].forEach(n=>$('dropzone').addEventListener(n,e=>{e.preventDefault();$('dropzone').classList.add('over');}));
+  ['dragleave','drop'].forEach(n=>$('dropzone').addEventListener(n,e=>{e.preventDefault();$('dropzone').classList.remove('over');}));
+  $('dropzone').addEventListener('drop',e=>selectFile(e.dataTransfer.files[0]));
+  $('connectBtn').addEventListener('click',connect);
+
+  function showProgress(title){$('progressCard').hidden=false;$('progressTitle').textContent=title;$('progressPercent').textContent='0%';$('progressBar').style.width='0%';$('progressMessage').textContent='Waiting for worker…';$('progressStatus').textContent='QUEUED';$('jobError').hidden=true;$('abortBtn').hidden=false;$('abortBtn').disabled=false;$('abortBtn').textContent='■ Abort';}
+  function paintJob(job){const pct=Math.max(0,Math.min(100,Number(job.progress||0)));$('progressPercent').textContent=`${pct}%`;$('progressBar').style.width=`${pct}%`;$('progressMessage').textContent=job.message||'Processing…';$('progressStatus').textContent=String(job.status||'').toUpperCase();
+    if(job.status==='cancelling'){$('progressTitle').textContent='Abort requested';$('abortBtn').disabled=true;$('abortBtn').textContent='Aborting…';}
+    if(job.status==='cancelled'){$('progressTitle').textContent='Job aborted';$('abortBtn').hidden=true;}
+    if(job.status==='completed'){$('progressTitle').textContent='Completed';$('abortBtn').hidden=true;}
+    if(job.status==='failed'){$('progressTitle').textContent='Job failed';$('abortBtn').hidden=true;$('jobError').hidden=false;$('jobError').textContent=job.error||job.message||'Unknown error';}
+  }
+  async function pollJob(jobId){if(isPolling)return;isPolling=true;try{while(activeJob===jobId){const statusPath=activeJobKind==='transcription'?`/v2/audio/transcriptions/${encodeURIComponent(jobId)}`:`/api/jobs/${encodeURIComponent(jobId)}`;const job=await request(statusPath);paintJob(job);if(terminal.has(job.status)){
+      if(job.status==='completed' && job.result && job.result.segments) renderResult(job.result);
+      else if(job.status==='completed' && job.result && job.result.model) $('progressMessage').textContent=`Model ${job.result.model} is ready.`;
+      break;
+    } await new Promise(resolve=>{pollTimer=setTimeout(resolve,1100);});}}
+    catch(err){$('jobError').hidden=false;$('jobError').textContent=err.message;$('progressTitle').textContent='API request failed';}
+    finally{clearTimeout(pollTimer);isPolling=false;activeJob=null;$('abortBtn').hidden=true;$('abortBtn').disabled=false;$('abortBtn').textContent='■ Abort';$('startBtn').disabled=!selectedFile;$('modelDownload').disabled=false;}
+  }
+  $('startBtn').addEventListener('click',async()=>{
+    if(!selectedFile)return;
+    if($('diarize').checked&&!$('hfToken').value.trim()){$('tokenBox').hidden=false;$('hfToken').focus();return;}
+    const apiMode=$('apiMode').value, task=$('task').value;
+    $('startBtn').disabled=true;$('modelDownload').disabled=true;
+    showProgress(apiMode==='v1'?'Sending synchronous v1 request…':'Uploading media to v2…');
+    const fd=new FormData();
+    fd.append(apiMode==='v1'?'file':'file',selectedFile,selectedFile.name);
+    fd.append('model',$('model').value);fd.append('device',$('device').value);fd.append('compute_type',$('compute').value);fd.append('language',$('language').value);fd.append('batch_size',$('batch').value);fd.append('task',task);fd.append('align',task==='transcribe'&&$('align').checked?'true':'false');fd.append('diarize',$('diarize').checked?'true':'false');fd.append('hf_token',$('hfToken').value);fd.append('min_speakers',$('minSpeakers').value||'0');fd.append('max_speakers',$('maxSpeakers').value||'0');fd.append('auto_fallback',$('autoFallback').checked?'true':'false');
+    try{
+      if(apiMode==='v1'){
+        activeJobKind='v1';$('abortBtn').hidden=true;$('progressMessage').textContent='Waiting for the synchronous transcription response. The server keeps processing until it finishes.';
+        fd.append('response_format','verbose_json');
+        if(task==='transcribe'&&$('align').checked)fd.append('timestamp_granularities[]','word');
+        const path=task==='translate'?'/v1/audio/translations':'/v1/audio/transcriptions';
+        const result=await request(path,{method:'POST',body:fd});
+        renderResult(result);$('progressTitle').textContent=task==='translate'?'Translation complete':'Transcription complete';$('progressPercent').textContent='100%';$('progressBar').style.width='100%';$('progressStatus').textContent='COMPLETED';$('progressMessage').textContent='The synchronous v1 request completed.';$('abortBtn').hidden=true;
+      }else{
+        activeJobKind='transcription';fd.delete('task');fd.append('task',task);
+        const data=await request('/v2/audio/transcriptions',{method:'POST',body:fd});activeJob=data.job_id||data.id;$('progressTitle').textContent=task==='translate'?'WhisperX is translating':'WhisperX is transcribing';pollJob(activeJob);
+      }
+    }catch(err){$('jobError').hidden=false;$('jobError').textContent=err.message;$('progressTitle').textContent='Request failed';$('progressStatus').textContent='FAILED';$('abortBtn').hidden=true;$('startBtn').disabled=false;$('modelDownload').disabled=false;}
+    finally{if(apiMode==='v1'){$('startBtn').disabled=!selectedFile;$('modelDownload').disabled=false;}}
+  });
+  $('abortBtn').addEventListener('click',async()=>{if(!activeJob)return;$('abortBtn').disabled=true;$('abortBtn').textContent='Aborting…';try{const abortPath=activeJobKind==='transcription'?`/v2/audio/transcriptions/${encodeURIComponent(activeJob)}/abort`:`/api/jobs/${encodeURIComponent(activeJob)}/abort`;const job=await request(abortPath,{method:'POST'});paintJob(job);}catch(err){$('abortBtn').disabled=false;$('abortBtn').textContent='■ Abort';$('progressMessage').textContent=`Abort failed: ${err.message}`;}});
+  $('modelDownload').addEventListener('click',async()=>{if(activeJob)return;$('modelDownload').disabled=true;$('startBtn').disabled=true;showProgress(`Downloading ${$('model').value}`);try{const fd=new FormData();fd.append('model',$('model').value);const data=await request('/api/models/download',{method:'POST',body:fd});activeJob=data.job_id;activeJobKind='model';pollJob(activeJob);}catch(err){$('jobError').hidden=false;$('jobError').textContent=err.message;$('progressTitle').textContent='Model download failed';$('abortBtn').hidden=true;$('modelDownload').disabled=false;$('startBtn').disabled=!selectedFile;}});
+
+  const fmt=s=>{s=Math.max(0,Number(s)||0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=Math.floor(s%60);return h?`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`:`${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;};
+  const fmtPrecise=s=>{s=Math.max(0,Number(s)||0);const m=Math.floor(s/60),sec=(s%60).toFixed(2).padStart(5,'0');return `${String(m).padStart(2,'0')}:${sec}`;};
+  function seek(sec){if(!player||!Number.isFinite(Number(sec)))return;player.currentTime=Math.max(0,Number(sec));player.play().catch(()=>{});}
+  function setNow(text){$('nowText').textContent=text;$('nowText').title=text;}
+  function sync(){if(!player)return;const t=player.currentTime||0;$('playTime').textContent=`${fmtPrecise(t)} / ${fmtPrecise(player.duration||0)}`;let seg=null;for(const s of timeline){if(t>=s.start&&t<=s.end){seg=s;break;}}
+    let word=null;if(seg){for(let i=0;i<seg.words.length;i++){const w=seg.words[i],next=seg.words[i+1]?.start,end=Number.isFinite(w.end)?w.end:(Number.isFinite(next)?next:seg.end);if(t>=w.start&&t<=Math.max(w.start,end)){word=w;break;}}}
+    if(activeSegment!==seg){activeSegment?.node.classList.remove('active');seg?.node.classList.add('active');activeSegment=seg;}
+    if(activeWord!==word){activeWord?.node.classList.remove('active');word?.node.classList.add('active');activeWord=word;}
+    if(word)setNow(`${seg.speaker?seg.speaker+': ':''}${word.label.trim()}`);else if(seg)setNow(`${seg.speaker?seg.speaker+': ':''}${seg.label}`);else setNow(player.paused?'Playback paused':'No timed text at this moment');
+  }
+  function clearPlayer(){if(player){player.pause();player.removeAttribute('src');player.load();}player=null;timeline=[];activeSegment=null;activeWord=null;$('audioPlayer').hidden=true;$('videoPlayer').hidden=true;}
+  function renderResult(result){
+    $('results').hidden=false;$('warnings').replaceChildren();$('exports').replaceChildren();$('transcript').replaceChildren();clearPlayer();
+    const modelLabel=result.fallback_used&&result.requested_model&&result.requested_model!==result.model?`${result.requested_model} → ${result.model} (fallback)`:result.model||'';$('resultMeta').textContent=`${result.task==='translate'?'TRANSLATED TO ENGLISH':'TRANSCRIBED'} · SOURCE ${String(result.source_language||result.language||'unknown').toUpperCase()} · ${(Number(result.duration||0)/60).toFixed(1)} min · ${modelLabel} · ${String(result.device||'').toUpperCase()}`;
+    (result.warnings||[]).forEach(msg=>{const d=document.createElement('div');d.className='warn';d.textContent=msg;$('warnings').appendChild(d);});
+    const ext=String(result.source_file||'').split('.').pop().toLowerCase(),video=['mp4','mkv','mov','webm','avi','mpeg','mpg'].includes(ext);player=$(video?'videoPlayer':'audioPlayer');player.hidden=false;player.src=apiUrl(result.media_url||`/api/jobs/${result.job_id}/media`);player.addEventListener('timeupdate',sync);player.addEventListener('seeked',sync);player.addEventListener('loadedmetadata',sync);player.addEventListener('play',sync);player.addEventListener('pause',sync);player.addEventListener('ended',sync);
+    for(const [type,path] of Object.entries(result.files||{})){const a=document.createElement('a');a.href=new URL(path,apiBase()+'/').href;a.textContent=`↓ ${type.toUpperCase()}`;a.download='';a.rel='noreferrer';$('exports').appendChild(a);}
+    const segments=(result.segments||[]).map((segment,index,all)=>{
+      if(Array.isArray(segment.words)&&segment.words.length)return segment;
+      // OpenAI verbose_json returns a flat top-level words array. Reattach words
+      // to their containing segments so the same synchronized preview works in v1.
+      const flat=Array.isArray(result.words)?result.words.filter(w=>{const at=Number(w.start);return Number.isFinite(at)&&at>=Number(segment.start||0)-0.001&&(at<Number(segment.end??segment.start)||index===all.length-1&&at<=Number(segment.end??segment.start)+0.001);}):[];
+      return flat.length?{...segment,words:flat}:segment;
+    });
+    transcriptText=segments.map(s=>s.text||'').join('\n');
+    segments.forEach(segment=>{
+      const start=Number(segment.start||0),end=Number(segment.end??start),row=document.createElement('div');row.className='segment';
+      const time=document.createElement('button');time.className='segtime';time.type='button';time.textContent=`${fmt(start)} – ${fmt(end)}`;time.title='Seek to this line';time.addEventListener('click',()=>seek(start));
+      const body=document.createElement('div');body.className='segbody';const speaker=segment.speaker||segment.speaker_id||'';if(speaker){const tag=document.createElement('span');tag.className='speaker';tag.textContent=speaker;body.appendChild(tag);}
+      const words=document.createElement('div');words.className='words';const timed=[];
+      if(Array.isArray(segment.words)&&segment.words.length){segment.words.forEach(w=>{const label=String(w.word||w.text||'');if(!label)return;const chip=document.createElement('button');chip.type='button';chip.className='word';chip.textContent=label;const ws=Number(w.start),hasEnd=w.end!==undefined&&w.end!==null&&Number.isFinite(Number(w.end)),we=hasEnd?Number(w.end):null;if(w.start!==undefined&&w.start!==null&&Number.isFinite(ws)){chip.title=hasEnd?`${fmtPrecise(ws)} – ${fmtPrecise(we)} · click to seek`:`${fmtPrecise(ws)} · click to seek`;chip.addEventListener('click',()=>seek(ws));timed.push({start:ws,end:we,label,node:chip});}else{chip.disabled=true;chip.title='No word timestamp';}words.appendChild(chip);});}
+      if(!words.childNodes.length){const plain=document.createElement('span');plain.className='plain';plain.textContent=segment.text||'';words.appendChild(plain);}
+      body.appendChild(words);row.append(time,body);$('transcript').appendChild(row);timeline.push({start,end,label:String(segment.text||''),speaker:String(speaker),node:row,words:timed});
+    });
+    if(!timeline.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='No speech segments were detected.';$('transcript').appendChild(empty);}
+    setNow('Press play to follow the transcript');$('playTime').textContent='00:00.00';$('results').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  $('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(transcriptText);$('copyBtn').textContent='Copied ✓';setTimeout(()=>$('copyBtn').textContent='Copy transcript',1400);}catch{$('copyBtn').textContent='Copy unavailable';}});
+  (async()=>{
+    if (location.protocol === 'http:' || location.protocol === 'https:') await autoPickBase();
+    connect();
+  })();
+  window.addEventListener('beforeunload',()=>{if(player)player.pause();if(sourcePreviewPlayer)sourcePreviewPlayer.pause();if(sourcePreviewUrl)URL.revokeObjectURL(sourcePreviewUrl);clearTimeout(pollTimer);});
+})();
+</script>
+</body>
+</html>
